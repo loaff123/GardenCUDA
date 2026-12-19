@@ -6,7 +6,7 @@ The pavilion, the bamboo and their reflections take 116,121,600 camera samples i
 
 [![Rendered garden with a stone bridge, bamboo and a pavilion reflected in the pond](docs/garden.png)](https://loaff123.github.io/GardenCUDA/)
 
-The viewer opens on my render. Choose **标准图** for the reference or **误差热图** for the error map. Click to zoom and drag to pan. Switching layers preserves the crop. The page displays precomputed results from the GPU. Open `docs/index.html` directly to use it offline.
+The viewer opens on my render. Select **Reference** to compare it with the original or **Error map** to see where the pixels differ. Click to zoom and drag to pan. Switching layers or languages keeps the same crop. The page displays saved GPU results. Open `docs/index.html` directly to use it offline.
 
 ## What changed
 
@@ -52,7 +52,7 @@ nvcc -O3 -std=c++17 -arch=sm_120 -Xcompiler "/O2 /utf-8 /Zc:preprocessor" -o ren
 
 ## 简体中文
 
-**[打开江南园林实测对比页](https://loaff123.github.io/GardenCUDA/)** · [逐轮计时与误差表](evidence/README.md)
+**[打开江南园林实测对比页](https://loaff123.github.io/GardenCUDA/?lang=zh)** · [逐轮计时与误差表](evidence/README.md)
 
 这张图里，石桥、水榭和竹影共用了 116,121,600 个相机样本。场景有 176,522 个三角形，分辨率为 1920 × 1080，每像素采样 56 次，环境遮挡采样 1 次，最大深度为 4。同一台 RTX 5070 上，五轮交错测试取双方最短用时，从 **624.3568 毫秒降至 121.9861 毫秒，提速 5.118 倍**。两边中位数之比为 5.142 倍。干净目录重新编译双方得到 5.243 倍，最终浮点图逐字节一致。
 

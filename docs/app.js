@@ -7,6 +7,7 @@ const layers = [...$('scene').children];
 const quality = run.quality[3];
 const locations = [[960,540,1],[1150,330,5],[1450,347,4],[439,645,4],[1410,872,5],[...quality[5],12]];
 let zoom=1, x=.5, y=.5, mode=0, point=0, drag=null;
+let zh=false;
 const clamp = (n,lo,hi) => Math.max(lo,Math.min(hi,n));
 function draw(){
     const margin=.5/zoom;
@@ -25,7 +26,7 @@ function draw(){
     $('cross').hidden=point!==5;
     $('cross').style.left=100*(dx+zoom*(quality[5][0]+.5)/1920)+'%';
     $('cross').style.top=100*(dy+zoom*(quality[5][1]+.5)/1080)+'%';
-    $('announce').textContent=layers[mode].alt+'，放大 '+$('reset').textContent;
+    $('announce').textContent=layers[mode].alt+(zh?'，放大 ':', zoom ')+$('reset').textContent;
 }
 function locate(i){
     point=i;
@@ -90,8 +91,9 @@ frame.onkeydown=e=>{
 };
 function fullLabel(){
     const on=document.fullscreenElement || viewer.classList.contains('overlay');
-    $('full').setAttribute('aria-label',on?'退出全屏':'进入全屏');
-    $('full').title=on?'退出全屏':'全屏查看';
+    const label=zh ? (on?'退出全屏':'进入全屏') : (on?'Exit fullscreen':'Enter fullscreen');
+    $('full').setAttribute('aria-label',label);
+    $('full').title=label;
 }
 document.onfullscreenchange=fullLabel;
 $('full').onclick=async()=>{
@@ -118,15 +120,66 @@ function row(id,values,best=false){
     if(best)tr.className='best';
     values.forEach(v=>tr.insertCell().textContent=v);
 }
-run.baseline.forEach((b,i)=>row('times',[i+1,b.toFixed(4),run.solution[i].toFixed(4),'均通过']));
-row('times',['最短',base.toFixed(4),opt.toFixed(4),run.speedup.toFixed(3)+'×'],true);
 const mb=median(run.baseline),mo=median(run.solution);
-row('times',['中位数',mb.toFixed(4),mo.toFixed(4),(mb/mo).toFixed(3)+'×']);
-$('timingNote').textContent='另在干净目录重建两份程序，五轮最短用时之比为 '+run.clean.toFixed(2)+'×，浮点输出与交付版逐字节相同。原题满分倍率为 10×。';
-['关闭环境遮挡','反射深度 1','全镜面','江南园林'].forEach((name,i)=>{
-    const q=run.quality[i];
-    row('errors',[name,q[0]+' / '+q[1],fmt(q[3])],i===3);
-});
-$('bias').textContent='园林 RGB 平均偏差依次为 '+quality[2].map(fmt).join('、')+'。最大绝对误差为 '+quality[4].toFixed(6)+'，位于左上角起算的像素 ('+quality[5].join(', ')+')。';
 $('hash').textContent='SHA-256 · solution.cu '+run.sha+' / garden.f32 '+run.output;
-draw();
+function renderMeasurements(){
+    $('times').replaceChildren();
+    $('errors').replaceChildren();
+    run.baseline.forEach((b,i)=>row('times',[i+1,b.toFixed(4),run.solution[i].toFixed(4),zh?'均通过':'Both pass']));
+    row('times',[zh?'最短':'Best',base.toFixed(4),opt.toFixed(4),run.speedup.toFixed(3)+'×'],true);
+    row('times',[zh?'中位数':'Median',mb.toFixed(4),mo.toFixed(4),(mb/mo).toFixed(3)+'×']);
+    const clean=run.clean.toFixed(2)+'×';
+    $('timingNote').textContent=zh
+        ? '另在干净目录重建两份程序，五轮最短用时之比为 '+clean+'，浮点输出与交付版逐字节相同。原题满分倍率为 10×。'
+        : 'After a clean rebuild of both programs, the fastest times over five runs gave a '+clean+' speedup. The floating-point output matched the published render byte for byte. Full marks require 10×.';
+    const scenes=zh
+        ? ['关闭环境遮挡','反射深度 1','全镜面','江南园林']
+        : ['Ambient occlusion off','Reflection depth 1','All mirrors','Jiangnan Garden'];
+    scenes.forEach((name,i)=>{
+        const q=run.quality[i];
+        row('errors',[name,q[0]+' / '+q[1],fmt(q[3])],i===3);
+    });
+    const means=quality[2].map(fmt).join(zh?'、':', ');
+    const peak=quality[4].toFixed(6), pixel='('+quality[5].join(', ')+')';
+    $('bias').textContent=zh
+        ? '园林 RGB 平均偏差依次为 '+means+'。最大绝对误差为 '+peak+'，位于左上角起算的像素 '+pixel+'。'
+        : 'Mean signed errors for red, green and blue in the garden are '+means+', respectively. The largest absolute error is '+peak+' at pixel '+pixel+', measured from the top left.';
+}
+
+// Keep the English HTML as the default. Only replace text nodes and translated
+// attributes so the viewer, keyboard focus and open details stay in place.
+const languageLinks=[...document.querySelectorAll('.languages a')];
+const translations=[];
+for(const [key,attr] of [['zh',null],['zh-label','aria-label'],['zh-alt','alt'],['zh-content','content']]){
+    for(const el of document.querySelectorAll('[data-'+key+']')){
+        const en=attr ? el.getAttribute(attr) : el.textContent;
+        const cn=el.getAttribute('data-'+key);
+        translations.push(()=>{
+            const text=zh ? cn : en;
+            if(attr)el.setAttribute(attr,text);
+            else el.textContent=text;
+            if(attr==='aria-label' && el.hasAttribute('title'))el.title=text;
+        });
+    }
+}
+function setLanguage(lang){
+    zh=lang==='zh' || lang==='zh-CN';
+    document.documentElement.lang=zh?'zh-CN':'en';
+    languageLinks.forEach(link=>link.setAttribute('aria-current',link.lang===document.documentElement.lang));
+    translations.forEach(update=>update());
+    renderMeasurements();
+    fullLabel();
+    draw();
+}
+languageLinks.forEach(link=>link.addEventListener('click',event=>{
+    if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
+    event.preventDefault();
+    const url=new URL(location.href);
+    url.searchParams.set('lang',link.lang==='en'?'en':'zh');
+    setLanguage(link.lang);
+    // Some browsers disallow query string changes on local file URLs.
+    try{history.replaceState(history.state,'',url)}catch(error){
+        if(location.protocol!=='file:')throw error;
+    }
+}));
+setLanguage(new URL(location.href).searchParams.get('lang'));

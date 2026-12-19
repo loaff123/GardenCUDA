@@ -1,99 +1,122 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>江南园林 · CUDA 光线追踪实测</title>
-<meta name="description" content="同一座江南园林，1920 × 1080，每像素 56 次采样。查看 RTX 5070 实际渲染图、标准图、误差热图与逐轮数据。">
+<title data-zh="江南园林 · CUDA 光线追踪实测">Jiangnan Garden · CUDA Ray Tracing Benchmark</title>
+<meta name="description" content="Compare a CUDA render of a Jiangnan garden with its reference and error map. Explore five timed runs on an RTX 5070 at 1920 × 1080 and 56 samples per pixel."
+      data-zh-content="同一座江南园林，1920 × 1080，每像素 56 次采样。查看 RTX 5070 实际渲染图、标准图、误差热图与逐轮数据。">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<script defer src="data.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="data.js"></script><script defer src="app.js?v=2"></script>
 </head>
 <body>
 <header><div class="wrap top">
 <a href="#view" class="brand"><img src="mark.svg" width="43" height="43" alt="">GardenCUDA</a>
-<nav><a href="#view">画面对照</a><a href="#measure">实测记录</a><a href="https://github.com/loaff123/GardenCUDA">GitHub ↗</a></nav>
+<nav>
+  <a href="#view" data-zh="画面对照">Compare</a>
+  <a href="#measure" data-zh="实测记录">Benchmarks</a>
+  <a href="https://github.com/loaff123/GardenCUDA" class="repo">GitHub ↗</a>
+  <div class="languages" role="group" aria-label="Language" data-zh-label="语言">
+    <a lang="en" hreflang="en" href="?lang=en" aria-current="true">English</a>
+    <a lang="zh-CN" hreflang="zh-CN" href="?lang=zh">中文</a>
+  </div>
+</nav>
 </div></header>
 <main class="wrap">
 <section id="view">
 <div class="intro">
-<div class="heading"><h1>江南园林</h1><span class="seal">光<br>追</span><span class="subtitle">CUDA 光线追踪</span></div>
-<p class="spec">1920 × 1080 <i></i> 56 样本 / 像素 <i></i> 176,522 个三角形</p>
+<div class="heading">
+  <h1 data-zh="江南园林">Jiangnan Garden</h1>
+  <span class="seal" aria-hidden="true" data-zh="光&#10;追">R&#10;T</span>
+  <span class="subtitle" data-zh="CUDA 光线追踪">CUDA Ray Tracing</span>
+</div>
+<p class="spec">1920 × 1080 <i></i> <span data-zh="56 样本 / 像素">56 samples per pixel</span> <i></i> <span data-zh="176,522 个三角形">176,522 triangles</span></p>
 </div>
 <div class="layout">
 <div class="viewer">
 <div class="toolbar">
-<div class="modes" role="group" aria-label="画面切换">
-<button data-mode="0" aria-pressed="true">渲染图</button><button data-mode="1" aria-pressed="false">标准图</button><button data-mode="2" aria-pressed="false">误差热图</button>
+<div class="modes" role="group" aria-label="Image layers" data-zh-label="画面切换">
+  <button data-mode="0" aria-pressed="true" data-zh="渲染图">Render</button>
+  <button data-mode="1" aria-pressed="false" data-zh="标准图">Reference</button>
+  <button data-mode="2" aria-pressed="false" data-zh="误差热图">Error map</button>
 </div>
 <div class="zoom">
-<button id="minus" aria-label="缩小" title="缩小">−</button><button id="reset" title="还原全景" aria-label="还原全景">1×</button><button id="plus" title="放大" aria-label="放大">+</button>
-<button id="full" title="全屏查看" aria-label="进入全屏"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
+<button id="minus" aria-label="Zoom out" title="Zoom out" data-zh-label="缩小">−</button>
+<button id="reset" aria-label="Reset zoom" title="Reset zoom" data-zh-label="还原全景">1×</button>
+<button id="plus" aria-label="Zoom in" title="Zoom in" data-zh-label="放大">+</button>
+<button id="full" title="Enter fullscreen" aria-label="Enter fullscreen"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
 </div>
 </div>
-<div id="frame" tabindex="0" role="group" aria-label="园林画面，可滚轮缩放、拖动或使用方向键">
+<div id="frame" tabindex="0" role="group" aria-label="Garden viewer. Scroll to zoom. Drag or use the arrow keys to pan." data-zh-label="园林画面，可滚轮缩放、拖动或使用方向键">
 <div id="scene">
-<img src="garden.png" alt="CUDA 渲染的江南园林、石桥和水榭倒影" draggable="false" fetchpriority="high">
-<img src="standard.png" alt="标准浮点图的同视角预览" draggable="false" hidden>
-<img src="heat.png" alt="逐像素线性 RGB 最大绝对误差热图" draggable="false" hidden>
+<img src="garden.png" alt="CUDA render of a Jiangnan garden with a stone bridge and a pavilion reflected in the pond" data-zh-alt="CUDA 渲染的江南园林、石桥和水榭倒影" draggable="false" fetchpriority="high">
+<img src="standard.png" alt="Preview of the floating-point reference image from the same viewpoint" data-zh-alt="标准浮点图的同视角预览" draggable="false" hidden>
+<img src="heat.png" alt="Largest absolute error across linear RGB channels at each pixel" data-zh-alt="逐像素线性 RGB 最大绝对误差热图" draggable="false" hidden>
 </div>
 <span id="cross" hidden></span>
 </div>
 <div id="legend" hidden>
-<div><b>最大通道绝对误差</b>　线性 RGB × 256 后取四次根</div>
+<div><b data-zh="最大通道绝对误差">Max. absolute channel error</b> <span data-zh="线性 RGB × 256 后取四次根">· Fourth root of 256 × linear RGB error</span></div>
 <div class="ramp"><div></div><div class="ticks"><span>0</span><span>6.25e−6</span><span>1.60e−4</span><span>1.05e−3</span><span>≥ 3.91e−3</span></div></div>
 </div>
 <div class="below">
-<div id="places" role="group" aria-label="定位细节"><button data-point="0" aria-pressed="true">全景</button><button data-point="1">竹叶</button><button data-point="2">檐瓦</button><button data-point="3">石桥</button><button data-point="4">倒影</button><button data-point="5">最大误差</button></div>
-<span class="hint">点击放大 · 拖动平移</span>
+<div id="places" role="group" aria-label="Zoom presets" data-zh-label="定位细节">
+  <button data-point="0" aria-pressed="true" data-zh="全景">Full view</button>
+  <button data-point="1" data-zh="竹叶">Bamboo</button>
+  <button data-point="2" data-zh="檐瓦">Roof tiles</button>
+  <button data-point="3" data-zh="石桥">Bridge</button>
+  <button data-point="4" data-zh="倒影">Reflection</button>
+  <button data-point="5" data-zh="最大误差">Peak error</button>
+</div>
+<span class="hint" data-zh="点击放大 · 拖动平移">Click to zoom · Drag to pan</span>
 </div>
 <div class="sr" aria-live="polite" id="announce"></div>
 </div>
 <aside>
-<div class="kicker"><span class="dot"></span> RTX 5070 <span>同机实测</span></div>
-<div class="metric"><strong id="speed"></strong><div>渲染提速<small>五轮最低用时之比</small></div></div>
+<div class="kicker"><span class="dot"></span> RTX 5070 <span data-zh="同机实测">Same GPU</span></div>
+<div class="metric"><strong id="speed"></strong><div><span data-zh="渲染提速">Speedup</span><small data-zh="五轮最低用时之比">Best of five runs</small></div></div>
 <div class="bars">
-<div>出题人基线 <b id="base"></b></div><div class="track"><div></div></div>
-<div>优化版 <b id="opt"></b></div><div class="track"><div id="bar"></div></div>
+<div><span data-zh="出题人基线">Baseline</span><b id="base"></b></div><div class="track"><div></div></div>
+<div><span data-zh="优化版">Optimized</span><b id="opt"></b></div><div class="track"><div id="bar"></div></div>
 </div>
 <div class="checks">
-<div><span>公开画面检查</span><b class="pass">✓　4 / 4 通过</b></div>
-<div><span>例外像素 / 上限</span><b id="exception"></b></div>
-<div><span>均方根误差</span><b id="rmse"></b></div>
+<div><span data-zh="公开画面检查">Public scenes</span><b class="pass" data-zh="✓　4 / 4 通过">✓ 4 / 4 passed</b></div>
+<div><span data-zh="例外像素 / 上限">Outliers / limit</span><b id="exception"></b></div>
+<div><span data-zh="均方根误差">RMSE</span><b id="rmse"></b></div>
 </div>
-<p>CUDA 在本机完成渲染。此页展示预先计算的图像和计时结果，浏览器无需运行 CUDA。</p>
-<a class="more" href="#measure">查看逐轮数据 <span>↓</span></a>
+<p data-zh="CUDA 在本机完成渲染。此页展示预先计算的图像和计时结果，浏览器无需运行 CUDA。">I rendered the scene on an RTX 5070. This page shows the saved images and timings, so you can explore them without CUDA.</p>
+<a class="more" href="#measure"><b data-zh="查看逐轮数据">See all five runs</b> <span>↓</span></a>
 </aside>
 </div>
 </section>
 <section id="measure">
-<h2>实测记录</h2>
-<p>每一轮都启动独立进程，交替安排基线和优化版先跑。计时从调用 render 开始，到 GPU 同步完成为止，包含场景上传、建树、追踪和样本汇总。</p>
+<h2 data-zh="实测记录">Benchmarks</h2>
+<p data-zh="每一轮都启动独立进程，交替安排基线和优化版先跑。计时从调用 render 开始，到 GPU 同步完成为止，包含场景上传、建树、追踪和样本汇总。">Each run starts in a fresh process. The baseline and optimized builds take turns going first. Timing starts at the call to render and ends when the GPU finishes synchronizing. It includes scene upload, BVH construction, ray tracing and sample averaging.</p>
 <div class="columns">
 <div>
-<h3>五轮交错计时 <small>毫秒</small></h3>
-<table><thead><tr><th>轮次</th><th>基线</th><th>优化版</th><th>画面</th></tr></thead><tbody id="times"></tbody></table>
+<h3><span data-zh="五轮交错计时">Five alternating runs</span> <small data-zh="毫秒">ms</small></h3>
+<table><thead><tr><th data-zh="轮次">Run</th><th data-zh="基线">Baseline</th><th data-zh="优化版">Optimized</th><th data-zh="画面">Result</th></tr></thead><tbody id="times"></tbody></table>
 <p id="timingNote"></p>
 </div>
 <div>
-<h3>画面精度 <small>线性 RGB</small></h3>
-<table><thead><tr><th>场景</th><th>例外 / 上限</th><th>RMSE</th></tr></thead><tbody id="errors"></tbody></table>
-<p>任一通道的绝对误差超过 0.003 + 0.002 × |标准值|，该像素就计为例外。剔除这些像素后，各通道平均偏差绝对值须 ≤ 3e−6，RMSE 须 ≤ 1e−4。</p>
+<h3><span data-zh="画面精度">Image accuracy</span> <small data-zh="线性 RGB">Linear RGB</small></h3>
+<table><thead><tr><th data-zh="场景">Scene</th><th data-zh="例外 / 上限">Outliers / limit</th><th>RMSE</th></tr></thead><tbody id="errors"></tbody></table>
+<p data-zh="任一通道的绝对误差超过 0.003 + 0.002 × |标准值|，该像素就计为例外。剔除这些像素后，各通道平均偏差绝对值须 ≤ 3e−6，RMSE 须 ≤ 1e−4。">A pixel counts as an outlier if any channel’s absolute error exceeds 0.003 + 0.002 × |reference value|. After excluding outliers, each channel’s mean signed error must be within ±3e−6 and the root mean square error (RMSE) must be ≤ 1e−4.</p>
 <p id="bias"></p>
 </div>
 </div>
-<details><summary>显示转换与判图方法</summary>
-<p>渲染图和标准图分别读取两份小端 float32 原件，以相同方式生成预览。线性通道乘以 1.25 得到 x，再计算 x(2.51x + 0.03) / (x(2.43x + 0.59) + 0.14)，限制到 [0, 1] 后取 1/2.2 次幂并量化到 8 位。判图直接使用浮点原件。</p>
-<p>热图使用三通道绝对误差的最大值 e，颜色位置为 min(256e, 1) 的四次根，便于观察微小误差。约 0.00390625 起颜色饱和。判定例外时每个通道有自己的阈值，红色仅指误差较大。</p>
+<details><summary data-zh="显示转换与判图方法">How the previews and error map work</summary>
+<p data-zh="渲染图和标准图分别读取两份小端 float32 原件，以相同方式生成预览。线性通道乘以 1.25 得到 x，再计算 x(2.51x + 0.03) / (x(2.43x + 0.59) + 0.14)，限制到 [0, 1] 后取 1/2.2 次幂并量化到 8 位。判图直接使用浮点原件。">Both previews use the same transform on the original little-endian float32 images. Multiply each linear channel by 1.25 to get x. Evaluate x(2.51x + 0.03) / (x(2.43x + 0.59) + 0.14), clamp to [0, 1], raise to the power 1/2.2 and quantize to 8 bits. Accuracy checks use the original floats.</p>
+<p data-zh="热图使用三通道绝对误差的最大值 e，颜色位置为 min(256e, 1) 的四次根，便于观察微小误差。约 0.00390625 起颜色饱和。判定例外时每个通道有自己的阈值，红色仅指误差较大。">At each pixel, e is the largest absolute error across the three channels. The color scale uses the fourth root of min(256e, 1) to reveal small differences. It saturates at 0.00390625. Red indicates a larger error. A pixel can still pass because each channel has its own tolerance.</p>
 </details>
-<details><summary>本机环境、源码指纹与复测</summary>
-<p>Windows 11 Pro · Ryzen 5 5600GT · RTX 5070 · 驱动 621.47 · CUDA 13.2.78 · MSVC 14.51 · sm_120。检验三组边界和一个主场景。未测 12 个隐藏输入，不能推算正式得分。</p>
-<p>从仓库取得公开输入和源文件，按 README 准备环境后运行 <code>.\retest.cmd</code>。<a href="https://github.com/loaff123/GardenCUDA/tree/main/evidence">查看证据文件 ↗</a></p>
+<details><summary data-zh="本机环境、源码指纹与复测">Test system, file hashes and reproduction steps</summary>
+<p data-zh="Windows 11 Pro · Ryzen 5 5600GT · RTX 5070 · 驱动 621.47 · CUDA 13.2.78 · MSVC 14.51 · sm_120。检验三组边界和一个主场景。未测 12 个隐藏输入，不能推算正式得分。">Windows 11 Pro · Ryzen 5 5600GT · RTX 5070 · Driver 621.47 · CUDA 13.2.78 · MSVC 14.51 · sm_120. I tested three boundary cases and the main scene. The 12 hidden inputs remain untested, so these results cannot predict the official score.</p>
+<p><span data-zh="从仓库取得公开输入和源文件，按 README 准备环境后运行">Download the public inputs and source from the repository. Follow the README to set up the environment, then run</span> <code>.\retest.cmd</code><span data-zh="。">.</span> <a href="https://github.com/loaff123/GardenCUDA/tree/main/evidence" data-zh="查看证据文件 ↗">View benchmark data ↗</a></p>
 <p id="hash"></p>
 </details>
 </section>
 </main>
-<footer class="wrap"><span>园林场景与标准数据　Wendystar · MIT</span><a href="#view">回到全景 ↑</a></footer>
+<footer class="wrap"><span data-zh="园林场景与标准数据　Wendystar · MIT">Scene and reference data by Wendystar · MIT</span><a href="#view" data-zh="回到全景 ↑">Back to full view ↑</a></footer>
 </body>
 </html>
-

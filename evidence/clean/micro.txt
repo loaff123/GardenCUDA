@@ -1,0 +1,12 @@
+PASS single and zero AO      31x17 spp=7 ao=0 maxAbs=1.27003303e-07
+PASS reverse and resize      17x39 spp=1 ao=0 maxAbs=6.30117756e-08
+PASS all miss                11x1 spp=16 ao=1 maxAbs=7.48389773e-08
+PASS nearest                 23x15 spp=8 ao=0 maxAbs=3.60896387e-08
+PASS shadow blocker          9x7 spp=31 ao=0 maxAbs=3.03983688e-08
+PASS skew                    19x13 spp=3 ao=3 maxAbs=1.32007631e-07
+PASS AO 64                   5x6 spp=16 ao=64 maxAbs=7.33477248e-08
+PASS 256 samples             3x4 spp=256 ao=1 maxAbs=1.06840896e-07
+PASS mirror chain cutoff     7x13 spp=9 ao=1 maxAbs=0
+PASS mirror chain partial    9x5 spp=5 ao=2 maxAbs=9.07046505e-09
+PASS tree and odd size       57x41 spp=5 ao=1 maxAbs=1.43264706e-07
+PASS parallel slabs          2x1 spp=1 ao=0 maxAbs=0

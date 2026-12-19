@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "factor": 1,
+  "exception_pixels": 0,
+  "exception_limit": 20,
+  "baseline_exceptions": 0,
+  "bias": [
+    3.5700698693593344e-09,
+    1.7074247201283772e-08,
+    1.0865430037180582e-08
+  ],
+  "bias_limit": 3e-06,
+  "rmse": 3.306450187090622e-08,
+  "rmse_limit": 0.0001,
+  "max_error": 5.960464477539063e-08,
+  "worst_xy": [
+    0,
+    0
+  ],
+  "reason": ""
+}

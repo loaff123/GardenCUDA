@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>江南园林 · CUDA 光线追踪实测</title>
+<meta name="description" content="同一座江南园林，1920 × 1080，每像素 56 次采样。查看 RTX 5070 实际渲染图、标准图、误差热图与逐轮数据。">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a href="#view" class="brand"><img src="mark.svg" width="43" height="43" alt="">GardenCUDA</a>
+<nav><a href="#view">画面对照</a><a href="#measure">实测记录</a><a href="https://github.com/loaff123/GardenCUDA">GitHub ↗</a></nav>
+</div></header>
+<main class="wrap">
+<section id="view">
+<div class="intro">
+<div class="heading"><h1>江南园林</h1><span class="seal">光<br>追</span><span class="subtitle">CUDA 光线追踪</span></div>
+<p class="spec">1920 × 1080 <i></i> 56 样本 / 像素 <i></i> 176,522 个三角形</p>
+</div>
+<div class="layout">
+<div class="viewer">
+<div class="toolbar">
+<div class="modes" role="group" aria-label="画面切换">
+<button data-mode="0" aria-pressed="true">渲染图</button><button data-mode="1" aria-pressed="false">标准图</button><button data-mode="2" aria-pressed="false">误差热图</button>
+</div>
+<div class="zoom">
+<button id="minus" aria-label="缩小" title="缩小">−</button><button id="reset" title="还原全景" aria-label="还原全景">1×</button><button id="plus" title="放大" aria-label="放大">+</button>
+<button id="full" title="全屏查看" aria-label="进入全屏"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
+</div>
+</div>
+<div id="frame" tabindex="0" role="group" aria-label="园林画面，可滚轮缩放、拖动或使用方向键">
+<div id="scene">
+<img src="garden.png" alt="CUDA 渲染的江南园林、石桥和水榭倒影" draggable="false" fetchpriority="high">
+<img src="standard.png" alt="标准浮点图的同视角预览" draggable="false" hidden>
+<img src="heat.png" alt="逐像素线性 RGB 最大绝对误差热图" draggable="false" hidden>
+</div>
+<span id="cross" hidden></span>
+</div>
+<div id="legend" hidden>
+<div><b>最大通道绝对误差</b>　线性 RGB × 256 后取四次根</div>
+<div class="ramp"><div></div><div class="ticks"><span>0</span><span>6.25e−6</span><span>1.60e−4</span><span>1.05e−3</span><span>≥ 3.91e−3</span></div></div>
+</div>
+<div class="below">
+<div id="places" role="group" aria-label="定位细节"><button data-point="0" aria-pressed="true">全景</button><button data-point="1">竹叶</button><button data-point="2">檐瓦</button><button data-point="3">石桥</button><button data-point="4">倒影</button><button data-point="5">最大误差</button></div>
+<span class="hint">点击放大 · 拖动平移</span>
+</div>
+<div class="sr" aria-live="polite" id="announce"></div>
+</div>
+<aside>
+<div class="kicker"><span class="dot"></span> RTX 5070 <span>同机实测</span></div>
+<div class="metric"><strong id="speed"></strong><div>渲染提速<small>五轮最低用时之比</small></div></div>
+<div class="bars">
+<div>出题人基线 <b id="base"></b></div><div class="track"><div></div></div>
+<div>优化版 <b id="opt"></b></div><div class="track"><div id="bar"></div></div>
+</div>
+<div class="checks">
+<div><span>公开画面检查</span><b class="pass">✓　4 / 4 通过</b></div>
+<div><span>例外像素 / 上限</span><b id="exception"></b></div>
+<div><span>均方根误差</span><b id="rmse"></b></div>
+</div>
+<p>CUDA 在本机完成渲染。此页展示预先计算的图像和计时结果，浏览器无需运行 CUDA。</p>
+<a class="more" href="#measure">查看逐轮数据 <span>↓</span></a>
+</aside>
+</div>
+</section>
+<section id="measure">
+<h2>实测记录</h2>
+<p>每一轮都启动独立进程，交替安排基线和优化版先跑。计时从调用 render 开始，到 GPU 同步完成为止，包含场景上传、建树、追踪和样本汇总。</p>
+<div class="columns">
+<div>
+<h3>五轮交错计时 <small>毫秒</small></h3>
+<table><thead><tr><th>轮次</th><th>基线</th><th>优化版</th><th>画面</th></tr></thead><tbody id="times"></tbody></table>
+<p id="timingNote"></p>
+</div>
+<div>
+<h3>画面精度 <small>线性 RGB</small></h3>
+<table><thead><tr><th>场景</th><th>例外 / 上限</th><th>RMSE</th></tr></thead><tbody id="errors"></tbody></table>
+<p>任一通道的绝对误差超过 0.003 + 0.002 × |标准值|，该像素就计为例外。剔除这些像素后，各通道平均偏差绝对值须 ≤ 3e−6，RMSE 须 ≤ 1e−4。</p>
+<p id="bias"></p>
+</div>
+</div>
+<details><summary>显示转换与判图方法</summary>
+<p>渲染图和标准图分别读取两份小端 float32 原件，以相同方式生成预览。线性通道乘以 1.25 得到 x，再计算 x(2.51x + 0.03) / (x(2.43x + 0.59) + 0.14)，限制到 [0, 1] 后取 1/2.2 次幂并量化到 8 位。判图直接使用浮点原件。</p>
+<p>热图使用三通道绝对误差的最大值 e，颜色位置为 min(256e, 1) 的四次根，便于观察微小误差。约 0.00390625 起颜色饱和。判定例外时每个通道有自己的阈值，红色仅指误差较大。</p>
+</details>
+<details><summary>本机环境、源码指纹与复测</summary>
+<p>Windows 11 Pro · Ryzen 5 5600GT · RTX 5070 · 驱动 621.47 · CUDA 13.2.78 · MSVC 14.51 · sm_120。检验三组边界和一个主场景。未测 12 个隐藏输入，不能推算正式得分。</p>
+<p>从仓库取得公开输入和源文件，按 README 准备环境后运行 <code>.\retest.cmd</code>。<a href="https://github.com/loaff123/GardenCUDA/tree/main/evidence">查看证据文件 ↗</a></p>
+<p id="hash"></p>
+</details>
+</section>
+</main>
+<footer class="wrap"><span>园林场景与标准数据　Wendystar · MIT</span><a href="#view">回到全景 ↑</a></footer>
+</body>
+</html>
+

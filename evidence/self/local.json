@@ -1,0 +1,9 @@
+{
+  "source": "reference.cu",
+  "sha256": "f6a9e6662a14e64d0fa97c0613962272c4780577a38957a898cbc76f8e74ee19",
+  "flags": "-O3 -std=c++17 -arch=sm_120 -Xcompiler \"/O2 /utf-8 /Zc:preprocessor\"",
+  "baseline_only": true,
+  "formal": false,
+  "cpus": "0-11",
+  "full": false
+}

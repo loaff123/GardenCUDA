@@ -1,0 +1,32 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "driver": "621.47",
+  "memory_MiB": 12227,
+  "cpu": "AMD Ryzen 5 5600GT",
+  "os": "Windows 11 Pro 26200",
+  "cuda": "13.2.78",
+  "msvc": "14.51.36231 (cl product 14.51.36260.0)",
+  "python": "3.11.9",
+  "numpy": "1.26.4",
+  "cpus": "0-11",
+  "flags": "-O3 -std=c++17 -arch=sm_120 -Xcompiler \"/O2 /utf-8 /Zc:preprocessor\"",
+  "environment": {
+    "OMP_NUM_THREADS": "12",
+    "CUDA_MODULE_LOADING": "EAGER"
+  },
+  "sha256": {
+    "solution.cu": "079e702c7bcc8b62e5e8f71cf1d8c6955d607e4dd652e9063e1597f1f4b38fec",
+    "reference.cu": "f6a9e6662a14e64d0fa97c0613962272c4780577a38957a898cbc76f8e74ee19",
+    "bvh.hpp": "fa5c5f8acdce6db127cb7b6a6d051a5b2aa050c3d6eaecd05cd26285f8a7cac4",
+    "render_math.cuh": "4ad1aa48d39d5d8e7814d3c02de0d2f747f1f3f9cbf9ad80173500d5a708cab1",
+    "rt.h": "63e9bda7b3f5dcf89cb8efadde3d2338cb64f5894025c2b3b01ed2c354ad71f4",
+    "grader.cu": "cdece1ac15757116ead81803aa582483e00acd82f1b21dd105bb8832f5a76823",
+    "数据/inputs/input_01.bin": "b0c6018c708ad247d3349521caad89250690a3fef6114174d82a553fa010e4a3",
+    "数据/expected/expected_01.bin": "a56ec426098504b5ef04d7d211ce6b1cd35827c9d3326629f9568d229bd313ee",
+    "evidence/garden.f32": "a686133076140461bd02f11c2981140d63ba907105b3245802182ffdacc86fef",
+    "数据/rt_eval.py": "266f632e8dfae54e667d5e2d25a181c0f29b01bdb98ac64ca1500f9dc9f88fc5",
+    "数据/settings.json": "a8a14297aa7f46d85a0f58858b6ee5844aef4fd7c6e417a1d2e46277a5ece0cf",
+    "数据/manifest.json": "4942544a088b3d128bbc4bc3a13789c2762a3d7f3e6cf501555d0d4d8c63255f",
+    "tests/micro.cu": "4b01e0b14b591ef912030fe6f631c87308c72d4746f3c857699796b5e69606e1"
+  }
+}

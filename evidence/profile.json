@@ -1,0 +1,54 @@
+{
+  "baseline": {
+    "source_hash": "f6a9e6662a14e64d0fa97c0613962272c4780577a38957a898cbc76f8e74ee19",
+    "probe_hash": "a7a791c2b0b682cfce1aed72a824caea23a923e9412b1385a8bb5b6bcfb9c1bd",
+    "stderr": "stage0=0.011200\nstage1=29.527400\nstage2=2.102100\nstage3=2.277900\ngpu_free_bytes=6435249356 gpu_total_bytes=12792365056\nstage0=146.378700\nstage1=2.307800\nstage2=569.831100\nstage3=6.456400\nrender_ms=725.932500\n",
+    "validation": {
+      "status": "pass",
+      "factor": 1,
+      "exception_pixels": 803,
+      "exception_limit": 3232,
+      "baseline_exceptions": 803,
+      "bias": [
+        -1.8508810404332418e-07,
+        -2.803942389294633e-07,
+        -1.0582381035813812e-07
+      ],
+      "bias_limit": 3e-06,
+      "rmse": 3.9060244406826865e-05,
+      "rmse_limit": 0.0001,
+      "max_error": 0.016298182774335146,
+      "worst_xy": [
+        636,
+        929
+      ],
+      "reason": ""
+    }
+  },
+  "device": {
+    "sha256": "19b58fbc597ffc50aa80d89807bc5a5061406dff8bf0c6410e97c0d22f6252a3",
+    "probe": "184884d455bab3be883de23aa32d714b2b1955713a1293b9a25a1dd7ab73e57d",
+    "log": "Prepare 1.66740 | trace 0.03760 | primary, reflection, shadow, AO (cycles): 2420 0 0 0\ngpu_free_bytes=11468275712 gpu_total_bytes=12792365056\nPrepare 6.31550 | trace 149.74710 | primary, reflection, shadow, AO (cycles): 98790027024 36399979088 76376040673 201989032317\nrender_ms=156.156300\n",
+    "validation": {
+      "status": "pass",
+      "factor": 1,
+      "exception_pixels": 804,
+      "exception_limit": 3232,
+      "baseline_exceptions": 803,
+      "bias": [
+        -1.840656773115261e-07,
+        -2.811573399480563e-07,
+        -1.0308816099441634e-07
+      ],
+      "bias_limit": 3e-06,
+      "rmse": 3.9262634007526374e-05,
+      "rmse_limit": 0.0001,
+      "max_error": 0.016298182774335146,
+      "worst_xy": [
+        636,
+        929
+      ],
+      "reason": ""
+    }
+  }
+}

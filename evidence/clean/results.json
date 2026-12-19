@@ -1,0 +1,467 @@
+{
+  "valid": true,
+  "formal": false,
+  "cpus": "0-11",
+  "priority": "high",
+  "timing": {
+    "repeats": 5,
+    "statistic": "min"
+  },
+  "score": 63.35099412463933,
+  "partial": false,
+  "includes_hidden": false,
+  "rows": [
+    {
+      "id": "boundary_01",
+      "kind": "boundary",
+      "runs": [
+        {
+          "returncode": 0,
+          "timeout": false,
+          "ms": 8.8335,
+          "wall_s": 0.3854321999970125,
+          "idle_wait_s": 0.39387810000334866,
+          "stderr": "gpu_free_bytes=11493441536 gpu_total_bytes=12792365056\r\nrender_ms=8.833500\r\n",
+          "gpu_before": {
+            "utilization": 1,
+            "free_mib": 9244,
+            "monitor_backend": "nvml"
+          },
+          "status": "pass",
+          "factor": 1,
+          "exception_pixels": 28,
+          "exception_limit": 132,
+          "baseline_exceptions": 28,
+          "bias": [
+            -3.0018393672269125e-10,
+            -2.311588138835954e-09,
+            9.827276287346146e-09
+          ],
+          "bias_limit": 3e-06,
+          "rmse": 1.9190472774012668e-05,
+          "rmse_limit": 0.0001,
+          "max_error": 0.052806369960308075,
+          "worst_xy": [
+            361,
+            198
+          ],
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "id": "boundary_02",
+      "kind": "boundary",
+      "runs": [
+        {
+          "returncode": 0,
+          "timeout": false,
+          "ms": 8.7249,
+          "wall_s": 0.3881907000031788,
+          "idle_wait_s": 0.43479490000027,
+          "stderr": "gpu_free_bytes=11493441536 gpu_total_bytes=12792365056\r\nrender_ms=8.724900\r\n",
+          "gpu_before": {
+            "utilization": 2,
+            "free_mib": 9233,
+            "monitor_backend": "nvml"
+          },
+          "status": "pass",
+          "factor": 1,
+          "exception_pixels": 32,
+          "exception_limit": 148,
+          "baseline_exceptions": 32,
+          "bias": [
+            -1.1360758711317676e-08,
+            -2.686827155369849e-08,
+            -4.210499937574124e-08
+          ],
+          "bias_limit": 3e-06,
+          "rmse": 1.6273332898044873e-05,
+          "rmse_limit": 0.0001,
+          "max_error": 0.0562765272334218,
+          "worst_xy": [
+            67,
+            238
+          ],
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "id": "boundary_03",
+      "kind": "boundary",
+      "runs": [
+        {
+          "returncode": 0,
+          "timeout": false,
+          "ms": 25.8764,
+          "wall_s": 0.3897263999970164,
+          "idle_wait_s": 0.38786879999679513,
+          "stderr": "gpu_free_bytes=11493441536 gpu_total_bytes=12792365056\r\nrender_ms=25.876400\r\n",
+          "gpu_before": {
+            "utilization": 2,
+            "free_mib": 9136,
+            "monitor_backend": "nvml"
+          },
+          "status": "pass",
+          "factor": 1,
+          "exception_pixels": 126,
+          "exception_limit": 524,
+          "baseline_exceptions": 126,
+          "bias": [
+            9.094248312453199e-08,
+            7.303751110504644e-08,
+            2.7532937132979672e-08
+          ],
+          "bias_limit": 3e-06,
+          "rmse": 2.6102762516130307e-05,
+          "rmse_limit": 0.0001,
+          "max_error": 0.056555747985839844,
+          "worst_xy": [
+            428,
+            87
+          ],
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "id": "garden",
+      "kind": "performance",
+      "baseline_ms": 649.1615,
+      "submission_ms": 123.8064,
+      "speedup": 5.243359794000956,
+      "q": 63.35099412463933,
+      "c": 1,
+      "h": null,
+      "score": 63.35099412463933,
+      "full_speedup": 10,
+      "baseline_runs": [
+        {
+          "returncode": 0,
+          "timeout": false,
+          "ms": 651.1901,
+          "wall_s": 1.0529595999978483,
+          "idle_wait_s": 0.3882205999980215,
+          "stderr": "gpu_free_bytes=10124001280 gpu_total_bytes=12792365056\r\nrender_ms=651.190100\r\n",
+          "gpu_before": {
+            "utilization": 1,
+            "free_mib": 9106,
+            "monitor_backend": "nvml"
+          },
+          "status": "pass",
+          "factor": 1,
+          "exception_pixels": 803,
+          "exception_limit": 3232,
+          "baseline_exceptions": 803,
+          "bias": [
+            -1.8508810404332418e-07,
+            -2.803942389294633e-07,
+            -1.0582381035813812e-07
+          ],
+          "bias_limit": 3e-06,
+          "rmse": 3.9060244406826865e-05,
+          "rmse_limit": 0.0001,
+          "max_error": 0.016298182774335146,
+          "worst_xy": [
+            636,
+            929
+          ],
+          "reason": ""
+        },
+        {
+          "returncode": 0,
+          "timeout": false,
+          "ms": 667.6655,
+          "wall_s": 1.1043948000005912,
+          "idle_wait_s": 0.42742229999566916,
+          "stderr": "gpu_free_bytes=10124001280 gpu_total_bytes=12792365056\r\nrender_ms=667.665500\r\n",
+          "gpu_before": {
+            "utilization": 3,
+            "free_mib": 9100,
+            "monitor_backend": "nvml"
+          },
+          "status": "pass",
+          "factor": 1,
+          "exception_pixels": 803,
+          "exception_limit": 3232,
+          "baseline_exceptions": 803,
+          "bias": [
+            -1.8508810404332418e-07,
+            -2.803942389294633e-07,
+            -1.0582381035813812e-07
+          ],
+          "bias_limit": 3e-06,
+          "rmse": 3.9060244406826865e-05,
+          "rmse_limit": 0.0001,
+          "max_error": 0.016298182774335146,
+          "worst_xy": [
+            636,
+            929
+          ],
+          "reason": ""
+        },
+        {
+          "returncode": 0,
+          "timeout": false,
+          "ms": 667.4852,
+          "wall_s": 1.0994280000013532,
+          "idle_wait_s": 0.08383630000025732,
+          "stderr": "gpu_free_bytes=10124001280 gpu_total_bytes=12792365056\r\nrender_ms=667.485200\r\n",
+          "gpu_before": {
+            "utilization": 2,
+            "free_mib": 9077,
+            "monitor_backend": "nvml"
+          },
+          "status": "pass",
+          "factor": 1,
+          "exception_pixels": 803,
+          "exception_limit": 3232,
+          "baseline_exceptions": 803,
+          "bias": [
+            -1.8508810404332418e-07,
+            -2.803942389294633e-07,
+            -1.0582381035813812e-07
+          ],
+          "bias_limit": 3e-06,
+          "rmse": 3.9060244406826865e-05,
+          "rmse_limit": 0.0001,
+          "max_error": 0.016298182774335146,
+          "worst_xy": [
+            636,
+            929
+          ],
+          "reason": ""
+        },
+        {
+          "returncode": 0,
+          "timeout": false,
+          "ms": 649.1615,
+          "wall_s": 1.0608189000049606,
+          "idle_wait_s": 0.08261360000324203,
+          "stderr": "gpu_free_bytes=10124001280 gpu_total_bytes=12792365056\r\nrender_ms=649.161500\r\n",
+          "gpu_before": {
+            "utilization": 3,
+            "free_mib": 9022,
+            "monitor_backend": "nvml"
+          },
+          "status": "pass",
+          "factor": 1,
+          "exception_pixels": 803,
+          "exception_limit": 3232,
+          "baseline_exceptions": 803,
+          "bias": [
+            -1.8508810404332418e-07,
+            -2.803942389294633e-07,
+            -1.0582381035813812e-07
+          ],
+          "bias_limit": 3e-06,
+          "rmse": 3.9060244406826865e-05,
+          "rmse_limit": 0.0001,
+          "max_error": 0.016298182774335146,
+          "worst_xy": [
+            636,
+            929
+          ],
+          "reason": ""
+        },
+        {
+          "returncode": 0,
+          "timeout": false,
+          "ms": 664.5016,
+          "wall_s": 1.0704473000005237,
+          "idle_wait_s": 0.3899643999975524,
+          "stderr": "gpu_free_bytes=10124001280 gpu_total_bytes=12792365056\r\nrender_ms=664.501600\r\n",
+          "gpu_before": {
+            "utilization": 1,
+            "free_mib": 9112,
+            "monitor_backend": "nvml"
+          },
+          "status": "pass",
+          "factor": 1,
+          "exception_pixels": 803,
+          "exception_limit": 3232,
+          "baseline_exceptions": 803,
+          "bias": [
+            -1.8508810404332418e-07,
+            -2.803942389294633e-07,
+            -1.0582381035813812e-07
+          ],
+          "bias_limit": 3e-06,
+          "rmse": 3.9060244406826865e-05,
+          "rmse_limit": 0.0001,
+          "max_error": 0.016298182774335146,
+          "worst_xy": [
+            636,
+            929
+          ],
+          "reason": ""
+        }
+      ],
+      "runs": [
+        {
+          "returncode": 0,
+          "timeout": false,
+          "ms": 129.3453,
+          "wall_s": 0.5121438000060152,
+          "idle_wait_s": 0.06917539999994915,
+          "stderr": "gpu_free_bytes=11470372864 gpu_total_bytes=12792365056\r\nrender_ms=129.345300\r\n",
+          "gpu_before": {
+            "utilization": 2,
+            "free_mib": 9104,
+            "monitor_backend": "nvml"
+          },
+          "status": "pass",
+          "factor": 1,
+          "exception_pixels": 804,
+          "exception_limit": 3232,
+          "baseline_exceptions": 803,
+          "bias": [
+            -1.8550204246129778e-07,
+            -2.83569729995464e-07,
+            -1.0292335970287716e-07
+          ],
+          "bias_limit": 3e-06,
+          "rmse": 3.926263824381103e-05,
+          "rmse_limit": 0.0001,
+          "max_error": 0.016298182774335146,
+          "worst_xy": [
+            636,
+            929
+          ],
+          "reason": ""
+        },
+        {
+          "returncode": 0,
+          "timeout": false,
+          "ms": 129.8127,
+          "wall_s": 0.5124236000046949,
+          "idle_wait_s": 0.06803019999642856,
+          "stderr": "gpu_free_bytes=11470372864 gpu_total_bytes=12792365056\r\nrender_ms=129.812700\r\n",
+          "gpu_before": {
+            "utilization": 2,
+            "free_mib": 9104,
+            "monitor_backend": "nvml"
+          },
+          "status": "pass",
+          "factor": 1,
+          "exception_pixels": 804,
+          "exception_limit": 3232,
+          "baseline_exceptions": 803,
+          "bias": [
+            -1.8550204246129778e-07,
+            -2.83569729995464e-07,
+            -1.0292335970287716e-07
+          ],
+          "bias_limit": 3e-06,
+          "rmse": 3.926263824381103e-05,
+          "rmse_limit": 0.0001,
+          "max_error": 0.016298182774335146,
+          "worst_xy": [
+            636,
+            929
+          ],
+          "reason": ""
+        },
+        {
+          "returncode": 0,
+          "timeout": false,
+          "ms": 135.6443,
+          "wall_s": 0.5398318000006839,
+          "idle_wait_s": 0.07664240000303835,
+          "stderr": "gpu_free_bytes=11470372864 gpu_total_bytes=12792365056\r\nrender_ms=135.644300\r\n",
+          "gpu_before": {
+            "utilization": 3,
+            "free_mib": 9044,
+            "monitor_backend": "nvml"
+          },
+          "status": "pass",
+          "factor": 1,
+          "exception_pixels": 804,
+          "exception_limit": 3232,
+          "baseline_exceptions": 803,
+          "bias": [
+            -1.8550204246129778e-07,
+            -2.83569729995464e-07,
+            -1.0292335970287716e-07
+          ],
+          "bias_limit": 3e-06,
+          "rmse": 3.926263824381103e-05,
+          "rmse_limit": 0.0001,
+          "max_error": 0.016298182774335146,
+          "worst_xy": [
+            636,
+            929
+          ],
+          "reason": ""
+        },
+        {
+          "returncode": 0,
+          "timeout": false,
+          "ms": 142.4303,
+          "wall_s": 0.5680318000013358,
+          "idle_wait_s": 0.41124349999881815,
+          "stderr": "gpu_free_bytes=11470372864 gpu_total_bytes=12792365056\r\nrender_ms=142.430300\r\n",
+          "gpu_before": {
+            "utilization": 3,
+            "free_mib": 9021,
+            "monitor_backend": "nvml"
+          },
+          "status": "pass",
+          "factor": 1,
+          "exception_pixels": 804,
+          "exception_limit": 3232,
+          "baseline_exceptions": 803,
+          "bias": [
+            -1.8550204246129778e-07,
+            -2.83569729995464e-07,
+            -1.0292335970287716e-07
+          ],
+          "bias_limit": 3e-06,
+          "rmse": 3.926263824381103e-05,
+          "rmse_limit": 0.0001,
+          "max_error": 0.016298182774335146,
+          "worst_xy": [
+            636,
+            929
+          ],
+          "reason": ""
+        },
+        {
+          "returncode": 0,
+          "timeout": false,
+          "ms": 123.8064,
+          "wall_s": 0.5011508999959915,
+          "idle_wait_s": 0.08099829999991925,
+          "stderr": "gpu_free_bytes=11470372864 gpu_total_bytes=12792365056\r\nrender_ms=123.806400\r\n",
+          "gpu_before": {
+            "utilization": 3,
+            "free_mib": 9244,
+            "monitor_backend": "nvml"
+          },
+          "status": "pass",
+          "factor": 1,
+          "exception_pixels": 804,
+          "exception_limit": 3232,
+          "baseline_exceptions": 803,
+          "bias": [
+            -1.8550204246129778e-07,
+            -2.83569729995464e-07,
+            -1.0292335970287716e-07
+          ],
+          "bias_limit": 3e-06,
+          "rmse": 3.926263824381103e-05,
+          "rmse_limit": 0.0001,
+          "max_error": 0.016298182774335146,
+          "worst_xy": [
+            636,
+            929
+          ],
+          "reason": ""
+        }
+      ],
+      "hidden_runs": []
+    }
+  ],
+  "wall_s": 15.494577800003754
+}

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+runs/
+*.exe
+*.obj
+*.pdb
+*.exp
+*.lib
+*.dll
+*.build.log
+.planning/

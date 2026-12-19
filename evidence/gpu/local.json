@@ -1,0 +1,9 @@
+{
+  "source": "candidate.cu",
+  "sha256": "19b58fbc597ffc50aa80d89807bc5a5061406dff8bf0c6410e97c0d22f6252a3",
+  "flags": "-O3 -std=c++17 -arch=sm_120 -Xcompiler \"/O2 /utf-8 /Zc:preprocessor\"",
+  "baseline_only": false,
+  "formal": false,
+  "cpus": "0-11",
+  "full": false
+}

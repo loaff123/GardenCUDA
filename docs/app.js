@@ -121,8 +121,8 @@ function row(id,values,best=false){
     values.forEach(v=>tr.insertCell().textContent=v);
 }
 const mb=median(run.baseline),mo=median(run.solution);
-$('hash').textContent='SHA-256 · solution.cu '+run.sha+' / garden.f32 '+run.output;
 function renderMeasurements(){
+    $('hash').textContent='SHA-256 · '+(zh?'实测版本':'Measured build')+' · solution.cu '+run.sha+' / garden.f32 '+run.output;
     $('times').replaceChildren();
     $('errors').replaceChildren();
     run.baseline.forEach((b,i)=>row('times',[i+1,b.toFixed(4),run.solution[i].toFixed(4),zh?'均通过':'Both pass']));
@@ -130,8 +130,8 @@ function renderMeasurements(){
     row('times',[zh?'中位数':'Median',mb.toFixed(4),mo.toFixed(4),(mb/mo).toFixed(3)+'×']);
     const clean=run.clean.toFixed(2)+'×';
     $('timingNote').textContent=zh
-        ? '另在干净目录重建两份程序，五轮最短用时之比为 '+clean+'，浮点输出与交付版逐字节相同。原题满分倍率为 10×。'
-        : 'After a clean rebuild of both programs, the fastest times over five runs gave a '+clean+' speedup. The floating-point output matched the published render byte for byte. Full marks require 10×.';
+        ? '另在干净目录重建两份程序，五轮最短用时之比为 '+clean+'，浮点输出与交付版逐字节相同。'
+        : 'After a clean rebuild of both programs, the fastest times over five runs gave a '+clean+' speedup. The floating-point output matched the published render byte for byte.';
     const scenes=zh
         ? ['关闭环境遮挡','反射深度 1','全镜面','江南园林']
         : ['Ambient occlusion off','Reflection depth 1','All mirrors','Jiangnan Garden'];

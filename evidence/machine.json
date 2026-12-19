@@ -14,6 +14,7 @@
     "OMP_NUM_THREADS": "12",
     "CUDA_MODULE_LOADING": "EAGER"
   },
+  "published_solution_sha256": "7ee22e83c688b5437682a5770f1afc0aee10a3f4733e621619ac553a89776b54",
   "sha256": {
     "solution.cu": "079e702c7bcc8b62e5e8f71cf1d8c6955d607e4dd652e9063e1597f1f4b38fec",
     "reference.cu": "f6a9e6662a14e64d0fa97c0613962272c4780577a38957a898cbc76f8e74ee19",

@@ -32,7 +32,9 @@ def heat(error):
                      for c in zip(*palette)],axis=-1)
 
 machine = load('machine.json')
-for filename,digest in machine['sha256'].items():
+assert load('final/local.json')['sha256'] == machine['sha256']['solution.cu']
+published = {**machine['sha256'], 'solution.cu': machine['published_solution_sha256']}
+for filename,digest in published.items():
     assert hashlib.sha256((ROOT/filename).read_bytes()).hexdigest()==digest, filename
 out,expected = evidence/'garden.f32',DATA/'expected/expected_01.bin'
 report = load('final/results.json')

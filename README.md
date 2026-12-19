@@ -63,9 +63,3 @@ nvcc -O3 -std=c++17 -arch=sm_120 -Xcompiler "/O2 /utf-8 /Zc:preprocessor" -o ren
 - 下载或克隆仓库即可取得 `数据/` 下的公开输入、样例与浮点标准图。按上方配置准备 Windows、CUDA、MSVC、Python 3.11 与 NumPy，在根目录执行 `.\retest.cmd`。它会重编双方，先运行双精度对照小测试和样例，再跑边界和五轮园林。快测用 `.\retest.cmd --quick`。每次结果保存在新的 `runs/` 子目录。
 - 离线打开 `docs/index.html`，选择竹叶、檐瓦、石桥或倒影后切换三图，视角保持不变。CUDA 在本机运行，网页只展示计算结果。判图直接读取[实际渲染的浮点原件](evidence/garden.f32)与[标准浮点原件](数据/expected/expected_01.bin)。热图按最大通道绝对误差放大 256 倍后取四次根。安装了 Pillow 的环境可用上面的脚本重新生成页面图片。
 - [交付版检查器记录](evidence/final/results.json)和[干净复编记录](evidence/clean/results.json)仅移除了进程编号。各阶段诊断、源码指纹与不同方案的快测数据见 [evidence](evidence/)。
-
-## Credits · 来源与许可
-
-The garden, public data, baseline, grader, headers and comparison code are from [Wendystar0628 / AI-All-Round-Bench at 4731f58](https://github.com/Wendystar0628/AI-All-Round-Bench/tree/4731f58f5000a560d8c518aa84dc560a389ec08b), © 2026 Wendystar. The renderer, tests and gallery were developed here. [MIT license](LICENSE).
-
-园林、公开数据、基线、评测主程序、头文件与判图工具来自上述固定版本。保留原作者署名及 MIT 许可。

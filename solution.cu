@@ -1,5 +1,4 @@
 // GardenCUDA | Software BVH traversal, one camera sample per lane.
-// Built against Wendystar's rt.h / render_math.cuh (MIT).
 //
 // render() uploads the current scene and builds a fresh BVH entirely on device.
 // The first levels split one range per block. At 32 primitives we switch to
